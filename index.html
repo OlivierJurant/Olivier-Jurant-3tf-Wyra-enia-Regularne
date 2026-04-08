@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGex Olivier Jurant 3tf</title>
+</head>
+<body>
+<script>
+    const data = "ERROR [2026-03-18] User: admin - Connection failed; INFO [2026-03-18] User: guest - Login success; ERROR [2026-03-19] User: root - Disk full;";
+
+
+const dates = data.match(/\d{4}-\d{2}-\d{2}/g);
+console.log("Daty:", dates);
+const users = data.match(/User:\s*(\w+)/g)?.map(u => u.replace(/User:\s*/, ""));
+console.log("Użytkownicy:", users);
+
+const errorCnt = (data.match(/ERROR/g) || []).length;
+console.log("Liczba ERROR:", errorCnt);
+const entries = [...data.matchAll(/(ERROR|INFO).*?User:\s*(\w+)/g)]
+  .map(match => ({
+    type: match[1],
+    user: match[2]
+  }));
+
+console.log("Wpisy:", entries);
+    </script>
+</body>
+</html>
